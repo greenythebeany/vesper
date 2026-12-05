@@ -493,6 +493,7 @@ button.headerUserButton > .headerUserButtonRound {
   overflow: visible;
 }
 .card .cardScalable {
+  border: 0 !important;
   border-radius: 0 !important;
   overflow: hidden;
   isolation: isolate;
@@ -1810,5 +1811,9 @@ html.abyss-spotlight-visible .skinHeader::before { bottom: 0; }
 .layout-tv #loginPage #divUsers .card,
 .layout-tv #loginPage .btnManual,
 .layout-tv #loginPage .visualLoginForm::before { animation: none !important; }
-.layout-tv .backgroundContainer::before { animation-name: vesper-breathe-tv !important; }
-@keyframes vesper-breathe-tv { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+.layout-tv .backgroundContainer { background: #000 url('assets/tv-bg.png') 0 0 / 100% 100% no-repeat !important; }
+.layout-tv .backgroundContainer.withBackdrop { background: linear-gradient(to bottom, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .76) 42%, #000 78%) !important; }
+.layout-tv .backgroundContainer::before { display: none !important; }
+.layout-tv .skinHeader:not(.semiTransparent),
+.layout-tv .skinHeader::after { background: #000 url('assets/dot.png') 0 0 / 7px 7px !important; }
+.layout-tv .emby-scroller-container > .emby-scroller { -webkit-mask: none !important; mask: none !important; }
