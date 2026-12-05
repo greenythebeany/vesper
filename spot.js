@@ -132,6 +132,8 @@
   function tick() {
     var root = document.documentElement, tab = document.querySelector('.page:not(.hide) #homeTab.is-active'), u = uid();
     root.classList.toggle('vdetail', !!document.querySelector('.itemDetailPage:not(.hide)'));
+    [].forEach.call(document.querySelectorAll('.homeLibraryButton'), function (b) { if (b.parentNode.classList) b.parentNode.classList.add('vlib'); });
+    [].forEach.call(document.querySelectorAll('iframe.featurediframe'), function (f) { if (f.getAttribute('src') !== 'about:blank') { f.setAttribute('src', 'about:blank'); f.setAttribute('tabindex', '-1'); } });
     if (u && tv()) ['enableBackdrops', 'detailsBanner'].forEach(function (k) { try { if (localStorage.getItem(u + '-' + k) === null) localStorage.setItem(u + '-' + k, 'true'); } catch (e) {} });
     if (u && user && u !== user) { items = null; placed = false; if (el && el.parentNode) el.parentNode.removeChild(el); el = null; }
     if (tab && u) {

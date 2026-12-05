@@ -1407,6 +1407,25 @@ html:has(.selectServerPage:not(.hide))::after {
   border: 0 !important;
   margin: 0 !important;
 }
+.itemsContainer.vlib {
+  display: -webkit-box !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: auto !important;
+  box-sizing: border-box;
+  margin: 0 3.3% !important;
+  padding: 6px !important;
+  background: var(--vesper-void) !important;
+  border: 1px solid var(--vesper-line) !important;
+  border-radius: 32px !important;
+}
+.itemsContainer.vlib > .homeLibraryButton:not(#x):not(#y) {
+  background: transparent !important;
+  border: 0 !important;
+  margin: 0 3px !important;
+  min-width: -webkit-max-content !important;
+}
 .homeLibraryButton,
 .raised.homeLibraryButton {
   display: inline-flex !important;
