@@ -299,15 +299,17 @@ h1, h2, h3,
   position: absolute;
   top: 0;
   right: 0;
-  bottom: 0;
+  bottom: -48px;
   left: 0;
   z-index: -1;
   pointer-events: none;
   background:
     radial-gradient(38vmax 38vmax at 100% 0%, rgba(215, 25, 33, .95), rgba(215, 25, 33, .35) 45%, transparent 72%) fixed,
     radial-gradient(26vmax 26vmax at 0% 100%, rgba(215, 25, 33, .55), transparent 70%) fixed;
-  -webkit-mask: var(--vesper-dots) 0 0 / 7px 7px;
-          mask: var(--vesper-dots) 0 0 / 7px 7px;
+  -webkit-mask: var(--vesper-dots) 0 0 / 7px 7px, linear-gradient(to bottom, #000 calc(100% - 64px), transparent) 0 0 / 100% 100%;
+  -webkit-mask-composite: source-in;
+          mask: var(--vesper-dots) 0 0 / 7px 7px, linear-gradient(to bottom, #000 calc(100% - 64px), transparent) 0 0 / 100% 100%;
+          mask-composite: intersect;
   opacity: .55;
   animation: vesper-breathe 7s ease-in-out infinite !important;
 }
@@ -321,6 +323,7 @@ h1, h2, h3,
   background: var(--vesper-void) var(--vesper-grid) 0 0 / 7px 7px fixed;
   -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
           mask-image: linear-gradient(to bottom, #000, transparent);
+  z-index: -2;
   pointer-events: none;
 }
 .skinHeader.semiTransparent { background: transparent !important; }
@@ -1581,6 +1584,8 @@ select optgroup {
   mask-image: linear-gradient(to right, transparent 0, #000 3.3%, #000 calc(100% - 9%), transparent 100%);
 }
 .featurediframe {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+          mask-image: linear-gradient(to bottom, #000 72%, transparent);
   animation: vesper-feature 1.7s var(--vesper-ease) both !important;
 }
 @keyframes vesper-feature {
@@ -1595,6 +1600,7 @@ body:has(.page:not(.hide) #homeTab.is-active.abyss-spotlight-active) .skinHeader
   background: linear-gradient(to bottom, rgba(0, 0, 0, .92), rgba(0, 0, 0, .55) 70%, transparent) !important;
 }
 body:has(.page:not(.hide) #homeTab.is-active.abyss-spotlight-active) .skinHeader::after { display: none; }
+body:has(.page:not(.hide) #homeTab.is-active.abyss-spotlight-active) .skinHeader::before { bottom: 0; }
 .skinHeader.noHeaderRight { visibility: hidden !important; }
 #loginPage .manualLoginForm:not(.hide) {
   width: 440px;
@@ -1660,3 +1666,18 @@ body:has(.page:not(.hide) #homeTab.is-active.abyss-spotlight-active) .skinHeader
   #loginPage .btnManual { margin: 0 1.1em 2.2em !important; }
   .itemsContainer > .homeLibraryButton { margin: 3px !important; }
 }
+.layout-tv .emby-button.show-focus:focus,
+.layout-tv .paper-icon-button-light.show-focus:focus,
+.layout-tv .emby-tab-button.show-focus:focus {
+  transform: none !important;
+  background: var(--vesper-card-hover) !important;
+  color: var(--vesper-text) !important;
+  box-shadow: inset 0 0 0 2px var(--vesper-accent) !important;
+}
+.layout-tv .emby-tab-button.emby-tab-button-active.show-focus:focus,
+.layout-tv .detailButton.btnPlay.show-focus:focus,
+.layout-tv .detailButton.btnResume.show-focus:focus {
+  background: var(--vesper-text) !important;
+  color: var(--vesper-void) !important;
+}
+.layout-tv .card.show-focus:not(.show-animation) .cardBox { margin: 6px !important; }
