@@ -1030,7 +1030,7 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
 #loginPage { background: transparent !important; }
 #loginPage .backgroundContainer { display: none !important; }
 
-#loginPage::before {
+html::before {
   content: '';
   position: fixed;
   top: 0;
@@ -1042,7 +1042,7 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
   background: var(--vesper-void) var(--vesper-grid) 0 0 / 7px 7px fixed;
   animation: vesper-curtain .9s ease 1.9s forwards;
 }
-#loginPage::after {
+html::after {
   content: '';
   position: fixed;
   z-index: 9999;
@@ -1060,41 +1060,29 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
 @keyframes vesper-curtain { to { opacity: 0; visibility: hidden; } }
 @keyframes vesper-zoom-basic { 55% { opacity: 1; } to { -webkit-transform: scale(22); transform: scale(22); opacity: 0; visibility: hidden; } }
 @supports selector(:has(*)) {
-#loginPage::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 9998;
-  pointer-events: none;
-  background: var(--vesper-void) var(--vesper-grid) 0 0 / 7px 7px fixed;
+html::before {
   -webkit-mask: radial-gradient(circle at calc(50% + 6.75vmin) calc(50% - 6.2vmin), transparent var(--vesper-hole), #000 calc(var(--vesper-hole) + 1px));
           mask: radial-gradient(circle at calc(50% + 6.75vmin) calc(50% - 6.2vmin), transparent var(--vesper-hole), #000 calc(var(--vesper-hole) + 1px));
-  animation: vesper-failsafe .6s ease 8s forwards !important;
+  animation: vesper-open 1.1s cubic-bezier(.7, 0, .2, 1) 1.2s forwards, vesper-failsafe .6s ease 8s forwards;
+  animation-play-state: paused, running;
 }
-#loginPage::after {
-  content: '';
-  position: fixed;
-  z-index: 9999;
-  pointer-events: none;
-  left: 50%;
-  top: 50%;
-  width: 30vmin;
-  height: 30vmin;
-  margin: -15vmin 0 0 -15vmin;
-  background: url('assets/intro.svg') center / contain no-repeat;
-  transform-origin: 72.5% 29.3%;
-  animation: vesper-failsafe .6s ease 8s forwards !important;
+html::after {
+  animation: vesper-zoom 1.1s cubic-bezier(.7, 0, .2, 1) 1.2s forwards, vesper-failsafe .6s ease 8s forwards;
+  animation-play-state: paused, running;
 }
-#loginPage:has(#divUsers .card)::before,
-#loginPage:has(.manualLoginForm:not(.hide))::before {
-  animation: vesper-open 1.1s cubic-bezier(.7, 0, .2, 1) 1.2s forwards !important;
-}
-#loginPage:has(#divUsers .card)::after,
-#loginPage:has(.manualLoginForm:not(.hide))::after {
-  animation: vesper-zoom 1.1s cubic-bezier(.7, 0, .2, 1) 1.2s forwards !important;
+html:has(#divUsers .card)::before,
+html:has(#divUsers .card)::after,
+html:has(.manualLoginForm:not(.hide))::before,
+html:has(.manualLoginForm:not(.hide))::after,
+html:has(.page:not(.hide) .card)::before,
+html:has(.page:not(.hide) .card)::after,
+html:has(.page:not(.hide) .listItem)::before,
+html:has(.page:not(.hide) .listItem)::after,
+html:has(.page:not(.hide) .homeLibraryButton)::before,
+html:has(.page:not(.hide) .homeLibraryButton)::after,
+html:has(.selectServerPage:not(.hide))::before,
+html:has(.selectServerPage:not(.hide))::after {
+  animation-play-state: running, running;
 }
 @keyframes vesper-open { to { --vesper-hole: 150vmax; visibility: hidden; } }
 @keyframes vesper-zoom { 55% { opacity: 1; } to { transform: scale(22); opacity: 0; visibility: hidden; } }
@@ -1782,12 +1770,12 @@ body:has(.page:not(.hide) #homeTab.is-active.abyss-spotlight-active) .skinHeader
 .layout-tv .mainDetailButtons > .detailButton.show-focus:focus { box-shadow: none !important; }
 }
 .layout-tv .backgroundContainer::after { display: none !important; }
-.layout-tv #loginPage:not(#vesper-a):not(#vesper-b)::before {
+:root.layout-tv:not(#vesper-a)::before {
   -webkit-mask: none !important;
           mask: none !important;
   animation: vesper-curtain .6s ease 1.4s forwards !important;
 }
-.layout-tv #loginPage:not(#vesper-a):not(#vesper-b)::after {
+:root.layout-tv:not(#vesper-a)::after {
   background-image: url('assets/mark.svg') !important;
   -webkit-transform: none !important;
           transform: none !important;
@@ -1796,3 +1784,5 @@ body:has(.page:not(.hide) #homeTab.is-active.abyss-spotlight-active) .skinHeader
 .layout-tv #loginPage #divUsers .card,
 .layout-tv #loginPage .btnManual,
 .layout-tv #loginPage .visualLoginForm::before { animation: none !important; }
+.layout-tv .backgroundContainer::before { animation-name: vesper-breathe-tv !important; }
+@keyframes vesper-breathe-tv { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
