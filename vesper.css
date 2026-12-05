@@ -433,17 +433,18 @@ button.headerUserButton > .headerUserButtonRound {
   background: var(--vesper-card-hover);
   border-color: var(--vesper-line-strong);
 }
-.card .cardScalable,
+.card .cardScalable {
+  border-radius: calc(var(--vesper-r-md) - 8px) !important;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent !important;
+  box-shadow: none !important;
+}
 .card .cardImageContainer,
 .card .cardContent,
 .card .cardPadder,
 .card .cardOverlayContainer {
-  border-radius: var(--vesper-r-sm) !important;
-}
-.card .cardScalable {
-  overflow: hidden;
-  background: var(--vesper-elevated) !important;
-  box-shadow: none !important;
+  border-radius: 0 !important;
 }
 .card .cardImageContainer { transition: transform .5s var(--vesper-ease); }
 .card.card-hoverable:hover .cardImageContainer { transform: scale(1.035); }
