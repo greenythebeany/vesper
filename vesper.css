@@ -598,6 +598,55 @@ button.headerUserButton > .headerUserButtonRound {
   border-radius: 999px !important;
 }
 .innerCardFooter.fullInnerCardFooter { background: transparent !important; }
+.card .cardBox { position: relative; background: #000 !important; }
+.card .cardBox > .cardFooter {
+  position: absolute !important;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  margin: 0 !important;
+  padding: 0 .85em .7em !important;
+  pointer-events: none;
+}
+.card .cardBox > .cardText {
+  position: relative;
+  z-index: 2;
+  height: 1.5em;
+  line-height: 1.5em !important;
+  font-size: 1em !important;
+  margin: 0 !important;
+  padding: 0 .85em !important;
+  pointer-events: none;
+}
+.card .cardBox > .cardScalable + .cardText:nth-last-child(1) { margin-top: -2.2em !important; }
+.card .cardBox > .cardScalable + .cardText:nth-last-child(2) { margin-top: -3.7em !important; }
+.card .cardBox > .cardScalable + .cardText:nth-last-child(3) { margin-top: -5.2em !important; }
+.card .cardBox > .cardScalable + .cardText:nth-last-child(4) { margin-top: -6.7em !important; }
+.card .cardBox > .cardText:last-child { margin-bottom: .7em !important; }
+.card .cardBox > .cardScalable::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, .92), rgba(0, 0, 0, .6) 45%, rgba(0, 0, 0, 0));
+}
+.card .cardBox > .cardScalable:last-child::after,
+.detailImageContainer .card .cardScalable::after { display: none; }
+.card .innerCardFooter { z-index: 2; }
+.card .cardOverlayContainer { z-index: 3; }
+.card .cardBox .cardText { color: rgba(255, 255, 255, .72) !important; }
+.card .cardBox .cardText-first { color: #fff !important; }
+.card .cardBox > .cardFooter,
+.card .cardBox > .cardFooter .cardText,
+.card .cardBox > .cardText { text-align: left !important; }
+.card .cardBox .cardText-first { font-weight: 700 !important; }
+.card .cardBox .cardText:not(.cardText-first) { font-weight: 400 !important; }
+.card .cardBox .innerCardFooter { left: 0 !important; right: 0 !important; bottom: 0 !important; margin: 0 !important; border-radius: 0 !important; }
 
 .countIndicator,
 .playedIndicator,
