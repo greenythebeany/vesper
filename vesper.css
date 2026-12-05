@@ -1260,12 +1260,12 @@ html:has(.selectServerPage:not(.hide))::after {
   animation: vesper-rise .7s cubic-bezier(.2, .9, .3, 1) 2.25s both !important;
 }
 #loginPage .btnManual::before {
-  content: '+';
-  font-family: var(--vesper-dot);
-  font-weight: 700;
-  font-size: 3.6rem;
-  font-size: clamp(3rem, 5vw, 4.5rem);
-  line-height: 1;
+  content: '';
+  width: 30%;
+  height: 30%;
+  background: linear-gradient(currentColor, currentColor) center / 20% 100% no-repeat, linear-gradient(currentColor, currentColor) center / 100% 20% no-repeat;
+  -webkit-mask: radial-gradient(circle closest-side, #000 78%, transparent 84%) 0 0 / 20% 20%;
+          mask: radial-gradient(circle closest-side, #000 78%, transparent 84%) 0 0 / 20% 20%;
   color: var(--vesper-text-3);
   transition: color .2s;
 }
