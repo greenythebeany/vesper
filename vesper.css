@@ -291,14 +291,36 @@ h1, h2, h3,
   box-shadow: none !important;
   border: 0 !important;
 }
+.skinHeader:not(.semiTransparent) {
+  background: var(--vesper-void) var(--vesper-grid) 0 0 / 7px 7px fixed !important;
+}
+.skinHeader:not(.semiTransparent)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38vmax 38vmax at 100% 0%, rgba(215, 25, 33, .95), rgba(215, 25, 33, .35) 45%, transparent 72%) fixed,
+    radial-gradient(26vmax 26vmax at 0% 100%, rgba(215, 25, 33, .55), transparent 70%) fixed;
+  -webkit-mask: var(--vesper-dots) 0 0 / 7px 7px;
+          mask: var(--vesper-dots) 0 0 / 7px 7px;
+  opacity: .55;
+  animation: vesper-breathe 7s ease-in-out infinite !important;
+}
 .skinHeader::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
   top: 100%;
-  height: 28px;
-  background: linear-gradient(to bottom, var(--vesper-void), transparent);
+  height: 48px;
+  background: var(--vesper-void) var(--vesper-grid) 0 0 / 7px 7px fixed;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+          mask-image: linear-gradient(to bottom, #000, transparent);
   pointer-events: none;
 }
 .skinHeader.semiTransparent { background: transparent !important; }
@@ -533,7 +555,8 @@ button.headerUserButton > .headerUserButtonRound {
   border-color: transparent !important;
 }
 .layout-tv .card:focus .cardBox {
-  border-color: var(--vesper-text) !important;
+  border-color: var(--vesper-accent) !important;
+  box-shadow: 0 0 0 1px var(--vesper-accent) !important;
   background: var(--vesper-card-hover) !important;
 }
 .card:focus-visible .cardBox {
@@ -627,6 +650,7 @@ a.button-link { color: var(--vesper-text) !important; text-decoration: underline
   background: transparent !important;
 }
 .itemName.infoText {
+  font-size: 2.6rem !important;
   font-size: clamp(1.9rem, 3.6vw, 3.2rem) !important;
   line-height: 1.08 !important;
 }
@@ -739,7 +763,9 @@ a.button-link { color: var(--vesper-text) !important; text-decoration: underline
   font-weight: 700 !important;
 }
 .detailLogo {
+  width: 48vw !important;
   width: min(48vw, 820px) !important;
+  height: 24vh !important;
   height: clamp(130px, 24vh, 280px) !important;
   background-size: contain !important;
   background-position: center !important;
@@ -1076,6 +1102,7 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
   font-family: var(--vesper-dot);
   font-weight: 700;
   font-synthesis: none;
+  font-size: 3rem;
   font-size: clamp(2.2rem, 4.6vw, 3.8rem);
   line-height: 1.1;
   color: var(--vesper-text);
@@ -1094,6 +1121,7 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
 
 #loginPage #divUsers .card {
   order: 5;
+  width: 150px !important;
   width: clamp(120px, 11vw, 180px) !important;
   margin: 0 !important;
   outline: none !important;
@@ -1195,6 +1223,7 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
   display: flex !important;
   align-items: center;
   justify-content: center;
+  width: 150px !important;
   width: clamp(120px, 11vw, 180px) !important;
   max-width: none !important;
   aspect-ratio: 1;
@@ -1214,6 +1243,7 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
   content: '+';
   font-family: var(--vesper-dot);
   font-weight: 700;
+  font-size: 3.6rem;
   font-size: clamp(3rem, 5vw, 4.5rem);
   line-height: 1;
   color: var(--vesper-text-3);
@@ -1558,9 +1588,9 @@ body:has(#homeTab.is-active.abyss-spotlight-active) .skinHeader::after { display
   letter-spacing: .06em;
   font-size: .75rem !important;
 }
+.layout-tv *:focus { outline: none !important; }
 .layout-tv .listItem:focus,
 .layout-tv .listItem-border:focus .listItem,
-.layout-tv .listItem-border:focus,
 .layout-tv .navMenuOption:focus,
 .layout-tv .emby-button:focus,
 .layout-tv .button-flat:focus,
@@ -1569,39 +1599,33 @@ body:has(#homeTab.is-active.abyss-spotlight-active) .skinHeader::after { display
 .layout-tv .paper-icon-button-light:focus,
 .layout-tv .btnSelectServer:focus,
 .layout-tv select:focus,
-.layout-tv .emby-select:focus {
-  background: var(--vesper-text) !important;
-  color: var(--vesper-void) !important;
-  border-color: var(--vesper-text) !important;
-  box-shadow: none !important;
+.layout-tv .emby-select:focus,
+.layout-tv .emby-input:focus,
+.layout-tv .emby-textarea:focus {
+  box-shadow: inset 0 0 0 2px var(--vesper-accent) !important;
+  border-color: transparent !important;
   transform: none !important;
 }
-.layout-tv .listItem-border:focus .listItemIcon,
-.layout-tv .listItem:focus .listItemIcon,
-.layout-tv .homeLibraryButton:focus .homeLibraryIcon,
-.layout-tv .listItem-border:focus .listItemBodyText,
-.layout-tv .listItem:focus .listItemBodyText { color: var(--vesper-void) !important; }
-.layout-tv .emby-select:focus {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
-}
+.layout-tv .listItem-border:focus { box-shadow: none !important; background: transparent !important; }
 .layout-tv .skinHeader,
 .layout-tv .skinHeader .headerTop { overflow: visible !important; }
 .layout-tv button.headerUserButton {
   width: 2.5em !important;
   height: 2.5em !important;
 }
-.layout-tv #loginPage #divUsers .card:focus .cardBox,
+.layout-tv #loginPage #divUsers .card:focus .cardBox { box-shadow: none !important; }
 .layout-tv #loginPage .btnManual:focus {
-  box-shadow: 0 0 0 3px var(--vesper-text) !important;
+  border-color: var(--vesper-accent) !important;
+  box-shadow: inset 0 0 0 1px var(--vesper-accent) !important;
 }
 .layout-tv #loginPage #divUsers .card:focus {
   transform: scale(1.08) !important;
   z-index: 2;
 }
-.layout-tv #loginPage #divUsers .card:focus .cardContent::after { box-shadow: inset 0 0 0 3px var(--vesper-text); }
+.layout-tv #loginPage #divUsers .card:focus .cardContent::after { box-shadow: inset 0 0 0 2px var(--vesper-accent); }
 .layout-tv #loginPage #divUsers .card:focus .cardText { color: var(--vesper-text) !important; }
 .layout-tv .detailImageContainer .card:focus .cardBox { box-shadow: none !important; }
-#loginPage .btnManual { height: clamp(120px, 11vw, 180px) !important; }
+#loginPage .btnManual { height: 150px !important; height: clamp(120px, 11vw, 180px) !important; }
 @supports not (aspect-ratio: 1) {
   #loginPage #divUsers .card,
   #loginPage .btnManual { margin: 0 1.1em 2.2em !important; }
