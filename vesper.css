@@ -1996,8 +1996,9 @@ html.vspot-on #abyss-spotlight-backdrop { display: none !important; }
   .pageTitleWithDefaultLogo:empty::after { display: none !important; }
 }
 html.vspot-on .skinHeader:not(.semiTransparent) { background: linear-gradient(to bottom, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)) !important; }
-html:not(.layout-tv) .vspot {
-  background: transparent;
+html:not(.layout-tv) .vspot { background: transparent; }
+html:not(.layout-tv) .vspot-bg,
+html:not(.layout-tv) .vspot-shade {
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 20vh), transparent);
           mask-image: linear-gradient(to bottom, #000 calc(100% - 20vh), transparent);
 }
