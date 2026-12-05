@@ -1027,6 +1027,35 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
 #loginPage { background: transparent !important; }
 #loginPage .backgroundContainer { display: none !important; }
 
+#loginPage::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: var(--vesper-void) var(--vesper-grid) 0 0 / 7px 7px fixed;
+  animation: vesper-curtain .9s ease 1.9s forwards;
+}
+#loginPage::after {
+  content: '';
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  left: 50%;
+  top: 50%;
+  width: 30vmin;
+  height: 30vmin;
+  margin: -15vmin 0 0 -15vmin;
+  background: url('assets/intro.svg') center / contain no-repeat;
+  -webkit-transform-origin: 72.5% 29.3%;
+  transform-origin: 72.5% 29.3%;
+  animation: vesper-zoom-basic 1.1s cubic-bezier(.7, 0, .2, 1) 1.6s forwards;
+}
+@keyframes vesper-curtain { to { opacity: 0; visibility: hidden; } }
+@keyframes vesper-zoom-basic { 55% { opacity: 1; } to { -webkit-transform: scale(22); transform: scale(22); opacity: 0; visibility: hidden; } }
 @supports selector(:has(*)) {
 #loginPage::before {
   content: '';
@@ -1562,10 +1591,10 @@ select optgroup {
 @media (min-width: 100em) {
   #indexPage.abyss-spotlight-active:not(:has(#homeTab.is-active)) { padding-top: 6.4em !important; }
 }
-body:has(#homeTab.is-active.abyss-spotlight-active) .skinHeader:not(.semiTransparent) {
+body:has(.page:not(.hide) #homeTab.is-active.abyss-spotlight-active) .skinHeader:not(.semiTransparent) {
   background: linear-gradient(to bottom, rgba(0, 0, 0, .92), rgba(0, 0, 0, .55) 70%, transparent) !important;
 }
-body:has(#homeTab.is-active.abyss-spotlight-active) .skinHeader::after { display: none; }
+body:has(.page:not(.hide) #homeTab.is-active.abyss-spotlight-active) .skinHeader::after { display: none; }
 .skinHeader.noHeaderRight { visibility: hidden !important; }
 #loginPage .manualLoginForm:not(.hide) {
   width: 440px;
