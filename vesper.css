@@ -1328,3 +1328,9 @@ select optgroup {
   border-radius: 50%;
   background: var(--vesper-accent);
 }
+
+.docspinner,
+.mdl-spinner,
+.mdlSpinnerActive {
+  display: none !important;
+}
