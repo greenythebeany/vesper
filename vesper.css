@@ -372,13 +372,22 @@ button.headerUserButton {
   height: 2.9em !important;
   margin-left: .35em !important;
   padding: 3px !important;
+  position: relative !important;
+  overflow: hidden !important;
   box-shadow: inset 0 0 0 1px var(--vesper-line);
 }
 button.headerUserButton:hover { box-shadow: inset 0 0 0 1.5px var(--vesper-text); }
 button.headerUserButton:focus-visible { box-shadow: inset 0 0 0 1.5px var(--vesper-text); }
 button.headerUserButton > .headerUserButtonRound {
-  width: 100% !important;
-  height: 100% !important;
+  position: absolute !important;
+  top: 3px;
+  right: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: auto !important;
+  height: auto !important;
+  -webkit-transform: none !important;
+          transform: none !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
