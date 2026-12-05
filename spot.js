@@ -168,9 +168,9 @@
   function chime() {
     try {
       var C = window.AudioContext || window.webkitAudioContext;
-      if (!C) return;
+      if (!C) return true;
       var a = new C();
-      if (a.state === 'suspended') { a.close && a.close(); return; }
+      if (a.state === 'suspended') { a.close && a.close(); return false; }
       var t = a.currentTime + .05, m = a.createGain();
       m.gain.value = .55;
       m.connect(a.destination);
@@ -198,17 +198,38 @@
       tone(1760, 'sine', t + .4, .01, 1.2, .05);
       setTimeout(function () { a.close && a.close(); }, 4500);
     } catch (e) {}
+    return true;
   }
   if (!document.documentElement.hasAttribute('data-vesper-app')) {
-    var rang = false;
-    var ring = function (e) {
-      if (rang || !e || !/^vesper-(open|zoom-basic)$/.test(e.animationName)) return;
+    var rang = false, armed = false, t0 = Date.now();
+    var gesture = function (e) {
+      if (rang) return;
+      var t = e.target, login = t && t.closest && t.closest('#loginPage .card, #loginPage button');
+      if (!login && Date.now() - t0 > 8000) return;
       rang = true;
       chime();
     };
-    document.documentElement.addEventListener('animationstart', ring);
-    document.documentElement.addEventListener('webkitAnimationStart', ring);
-    setTimeout(function () { rang = true; }, 30000);
+    var arm = function () {
+      if (armed) return;
+      armed = true;
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function (n) { document.addEventListener(n, gesture, true); });
+    };
+    var ring = function () {
+      if (rang) return;
+      if (chime()) rang = true; else arm();
+    };
+    var anim = function (e) { if (e && /^vesper-(open|zoom-basic)$/.test(e.animationName)) ring(); };
+    document.documentElement.addEventListener('animationstart', anim);
+    document.documentElement.addEventListener('webkitAnimationStart', anim);
+    try {
+      var cs = getComputedStyle(document.documentElement, '::before');
+      if (/vesper-(open|zoom-basic)/.test(cs.animationName) && (window.performance ? performance.now() : 0) < 6000) ring();
+    } catch (e) {}
+    arm();
+    setTimeout(function () {
+      document.documentElement.removeEventListener('animationstart', anim);
+      document.documentElement.removeEventListener('webkitAnimationStart', anim);
+    }, 30000);
   }
   setInterval(tick, 400);
   window.addEventListener('hashchange', function () { setTimeout(tick, 60); setTimeout(tick, 400); });
