@@ -1782,3 +1782,17 @@ body:has(.page:not(.hide) #homeTab.is-active.abyss-spotlight-active) .skinHeader
 .layout-tv .mainDetailButtons > .detailButton.show-focus:focus { box-shadow: none !important; }
 }
 .layout-tv .backgroundContainer::after { display: none !important; }
+.layout-tv #loginPage:not(#vesper-a):not(#vesper-b)::before {
+  -webkit-mask: none !important;
+          mask: none !important;
+  animation: vesper-curtain .6s ease 1.4s forwards !important;
+}
+.layout-tv #loginPage:not(#vesper-a):not(#vesper-b)::after {
+  background-image: url('assets/mark.svg') !important;
+  -webkit-transform: none !important;
+          transform: none !important;
+  animation: vesper-curtain .6s ease 1.4s forwards !important;
+}
+.layout-tv #loginPage #divUsers .card,
+.layout-tv #loginPage .btnManual,
+.layout-tv #loginPage .visualLoginForm::before { animation: none !important; }
