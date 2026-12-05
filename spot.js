@@ -131,6 +131,7 @@
   }
   function tick() {
     var root = document.documentElement, tab = document.querySelector('.page:not(.hide) #homeTab.is-active'), u = uid();
+    root.classList.toggle('vdetail', !!document.querySelector('.itemDetailPage:not(.hide)'));
     if (u && tv()) ['enableBackdrops', 'detailsBanner'].forEach(function (k) { try { if (localStorage.getItem(u + '-' + k) === null) localStorage.setItem(u + '-' + k, 'true'); } catch (e) {} });
     if (u && user && u !== user) { items = null; placed = false; if (el && el.parentNode) el.parentNode.removeChild(el); el = null; }
     if (tab && u) {
@@ -163,4 +164,5 @@
     if (timer) { clearInterval(timer); timer = null; }
   }
   setInterval(tick, 400);
+  window.addEventListener('hashchange', function () { setTimeout(tick, 60); setTimeout(tick, 400); });
 })();

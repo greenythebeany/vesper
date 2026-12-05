@@ -1880,6 +1880,21 @@ html.transparentDocument .backgroundContainer,
 html.layout-tv.transparentDocument .backgroundContainer { background: transparent !important; }
 html.transparentDocument .backgroundContainer::before,
 html.transparentDocument .backgroundContainer::after { display: none !important; }
+.layout-tv .skinHeader .headerRight > .paper-icon-button-light { position: relative !important; padding: 0 !important; }
+.layout-tv .skinHeader .headerRight > .paper-icon-button-light > .material-icons {
+  position: absolute !important;
+  top: 50%;
+  left: 50%;
+  width: 1em !important;
+  height: 1em !important;
+  line-height: 1em !important;
+  margin: -.5em 0 0 -.5em !important;
+}
+.layout-tv .skinHeader .headerRight > button:not(#vesper-a):not(#vesper-b):focus { box-shadow: inset 0 0 0 2px var(--vesper-accent) !important; }
+html .skinHeader button.headerUserButton > div.headerUserButtonRound:not(#vesper-a) { width: calc(100% - 6px) !important; height: calc(100% - 6px) !important; }
+.layout-tv .backdropContainer { display: none !important; }
+html.layout-tv.vdetail .backdropContainer { display: block !important; }
+html.layout-tv:not(.vdetail) .backgroundContainer.withBackdrop { background: #000 url('assets/tv-bg.png') 0 0 / 100% 100% no-repeat !important; }
 .layout-tv .skinHeader:not(.semiTransparent),
 .layout-tv .skinHeader::after { background: #000 url('assets/dot.png') 0 0 / 7px 7px !important; }
 .layout-tv .emby-scroller-container > .emby-scroller { -webkit-mask: none !important; mask: none !important; }
