@@ -633,7 +633,7 @@ button.headerUserButton > .headerUserButtonRound {
 .card .cardBox > .cardScalable + .cardText:nth-last-child(3) { margin-top: -5.2em !important; }
 .card .cardBox > .cardScalable + .cardText:nth-last-child(4) { margin-top: -6.7em !important; }
 .card .cardBox > .cardText:last-child { margin-bottom: .7em !important; }
-.card .cardBox > .cardScalable::after {
+.card .cardBox > .cardScalable > .cardImageContainer::after {
   content: '';
   position: absolute;
   left: 0;
@@ -644,9 +644,9 @@ button.headerUserButton > .headerUserButtonRound {
   pointer-events: none;
   background: linear-gradient(to top, rgba(0, 0, 0, .92), rgba(0, 0, 0, .6) 45%, rgba(0, 0, 0, 0));
 }
-.card .cardBox > .cardScalable:last-child::after,
-.detailImageContainer .card .cardScalable::after { display: none; }
-.card .innerCardFooter { z-index: 2; }
+.card .cardBox > .cardScalable:last-child > .cardImageContainer::after,
+.detailImageContainer .card .cardImageContainer::after { display: none; }
+.card .innerCardFooter { z-index: 2; position: absolute !important; }
 .card .cardOverlayContainer { z-index: 3; }
 .card .cardBox .cardText { color: rgba(255, 255, 255, .72) !important; }
 .card .cardBox .cardText-first { color: #fff !important; }
