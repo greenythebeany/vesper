@@ -1594,11 +1594,19 @@ html.abyss-spotlight-visible .skinHeader:not(.semiTransparent) {
 }
 html.abyss-spotlight-visible .skinHeader::after { display: none; }
 html.abyss-spotlight-visible .skinHeader::before { bottom: 0; }
-.layout-tv .skinHeader:not(.semiTransparent)::before {
-  -webkit-mask: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
-  -webkit-mask-composite: source-over;
-          mask: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
+.layout-tv .skinHeader > .headerTabs {
+  position: absolute !important;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin: 0 !important;
+  display: -webkit-box;
+  display: flex;
+  align-items: center;
+  -webkit-transform: translateX(-50%);
+          transform: translateX(-50%);
 }
+.layout-tv .skinHeader:not(.semiTransparent)::before { display: none; }
 .layout-tv .featurediframe {
   -webkit-mask-image: none !important;
           mask-image: none !important;
