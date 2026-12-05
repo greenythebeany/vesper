@@ -3,9 +3,8 @@
 @property --vesper-hole { syntax: '<length>'; inherits: false; initial-value: 0px; }
 
 :root {
+  color-scheme: dark;
   --vesper-name: "Vesper";
-  --vesper-login-title: "Who's watching";
-  --vesper-login-add: "Other account";
   --vesper-accent: #d71921;
   --vesper-accent-hover: #ff2e36;
   --vesper-void: #000000;
@@ -30,6 +29,117 @@
   --vesper-sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+:where(html) {
+  --vesper-login-title: "Who's watching";
+  --vesper-login-add: "Other account";
+  --vesper-login-admin: "Sign in as administrator";
+}
+:where(html:lang(sk)) {
+  --vesper-login-title: "Kto sa pozerá";
+  --vesper-login-add: "Iný účet";
+  --vesper-login-admin: "Ako administrátor sa prosím prihláste";
+}
+:where(html:lang(cs)) {
+  --vesper-login-title: "Kdo se dívá";
+  --vesper-login-add: "Jiný účet";
+  --vesper-login-admin: "Přihlaste se prosím jako administrátor";
+}
+:where(html:lang(de)) {
+  --vesper-login-title: "Wer schaut gerade";
+  --vesper-login-add: "Anderes Konto";
+  --vesper-login-admin: "Bitte als Administrator anmelden";
+}
+:where(html:lang(es)) {
+  --vesper-login-title: "Quién está viendo";
+  --vesper-login-add: "Otra cuenta";
+  --vesper-login-admin: "Inicia sesión como administrador";
+}
+:where(html:lang(fr)) {
+  --vesper-login-title: "Qui regarde";
+  --vesper-login-add: "Autre compte";
+  --vesper-login-admin: "Connectez-vous en tant qu'administrateur";
+}
+:where(html:lang(it)) {
+  --vesper-login-title: "Chi sta guardando";
+  --vesper-login-add: "Altro account";
+  --vesper-login-admin: "Accedi come amministratore";
+}
+:where(html:lang(pl)) {
+  --vesper-login-title: "Kto ogląda";
+  --vesper-login-add: "Inne konto";
+  --vesper-login-admin: "Zaloguj się jako administrator";
+}
+:where(html:lang(pt)) {
+  --vesper-login-title: "Quem está assistindo";
+  --vesper-login-add: "Outra conta";
+  --vesper-login-admin: "Entre como administrador";
+}
+:where(html:lang(nl)) {
+  --vesper-login-title: "Wie kijkt er";
+  --vesper-login-add: "Ander account";
+  --vesper-login-admin: "Log in als beheerder";
+}
+:where(html:lang(hu)) {
+  --vesper-login-title: "Ki néz most";
+  --vesper-login-add: "Másik fiók";
+  --vesper-login-admin: "Jelentkezz be rendszergazdaként";
+}
+:where(html:lang(uk)) {
+  --vesper-login-title: "Хто дивиться";
+  --vesper-login-add: "Інший обліковий запис";
+  --vesper-login-admin: "Увійдіть як адміністратор";
+}
+:where(html:lang(ru)) {
+  --vesper-login-title: "Кто смотрит";
+  --vesper-login-add: "Другой аккаунт";
+  --vesper-login-admin: "Войдите как администратор";
+}
+:where(html:lang(sv)) {
+  --vesper-login-title: "Vem tittar";
+  --vesper-login-add: "Annat konto";
+  --vesper-login-admin: "Logga in som administratör";
+}
+:where(html:lang(da)) {
+  --vesper-login-title: "Hvem ser med";
+  --vesper-login-add: "Anden konto";
+  --vesper-login-admin: "Log ind som administrator";
+}
+:where(html:lang(nb)) {
+  --vesper-login-title: "Hvem ser på";
+  --vesper-login-add: "Annen konto";
+  --vesper-login-admin: "Logg inn som administrator";
+}
+:where(html:lang(fi)) {
+  --vesper-login-title: "Kuka katsoo";
+  --vesper-login-add: "Muu tili";
+  --vesper-login-admin: "Kirjaudu sisään ylläpitäjänä";
+}
+:where(html:lang(ro)) {
+  --vesper-login-title: "Cine se uită";
+  --vesper-login-add: "Alt cont";
+  --vesper-login-admin: "Conectează-te ca administrator";
+}
+:where(html:lang(tr)) {
+  --vesper-login-title: "Kim izliyor";
+  --vesper-login-add: "Başka hesap";
+  --vesper-login-admin: "Yönetici olarak giriş yapın";
+}
+:where(html:lang(ja)) {
+  --vesper-login-title: "誰が見ていますか";
+  --vesper-login-add: "別のアカウント";
+  --vesper-login-admin: "管理者としてサインイン";
+}
+:where(html:lang(ko)) {
+  --vesper-login-title: "누가 보고 있나요";
+  --vesper-login-add: "다른 계정";
+  --vesper-login-admin: "관리자로 로그인하세요";
+}
+:where(html:lang(zh)) {
+  --vesper-login-title: "谁在观看";
+  --vesper-login-add: "其他账户";
+  --vesper-login-admin: "请以管理员身份登录";
+}
+
 html[data-theme] {
   --jf-palette-primary-main: #ffffff;
   --jf-palette-primary-mainChannel: 255 255 255;
@@ -46,9 +156,10 @@ html[data-theme] {
   --jf-palette-error-main: #d71921;
 }
 
+html { background: var(--vesper-void) !important; }
+body { background: transparent !important; }
 html,
 body {
-  background: var(--vesper-void) !important;
   color: var(--vesper-text);
   -webkit-font-smoothing: antialiased;
 }
@@ -104,8 +215,16 @@ textarea,
 }
 @keyframes vesper-breathe { 0%, 100% { opacity: .38; } 50% { opacity: .62; } }
 .backgroundContainer.withBackdrop {
-  background: rgba(0, 0, 0, .72) var(--vesper-grid) 0 0 / 7px 7px fixed !important;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .76) 42%, #000 78%),
+    var(--vesper-void) !important;
+  background-color: transparent !important;
 }
+.backdropContainer {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 80%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 80%);
+}
+.backdropImage { background-position: center 25% !important; }
 .backgroundContainer.withBackdrop::before { opacity: 0; }
 
 .page,
@@ -485,33 +604,77 @@ a.button-link { color: var(--vesper-text) !important; text-decoration: underline
 .detailsGroupItem .content a,
 .itemGenres a,
 .itemTags a { color: var(--vesper-text) !important; }
-.mainDetailButtons { gap: .6em; flex-wrap: wrap; }
-.detailButton {
-  width: 3.1em !important;
-  height: 3.1em !important;
+.detailRibbon { flex-wrap: wrap !important; }
+.mainDetailButtons {
+  display: inline-flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  flex-basis: auto;
+  width: fit-content;
+  margin: 1.1em 0 0 !important;
+  padding: 5px !important;
+  background: var(--vesper-void) !important;
+  border: 1px solid var(--vesper-line) !important;
+  border-radius: 999px !important;
+}
+.infoWrapper + .mainDetailButtons,
+.detailRibbon > .mainDetailButtons { flex-basis: 100%; max-width: fit-content; }
+.detailButton.btnReplay,
+.detailButton.btnDownload,
+.detailButton.btnInstantMix,
+.detailButton.btnShuffle,
+.detailButton.btnDeleteItem,
+.detailButton.btnSplitVersions,
+.detailButton.btnCancelSeriesTimer,
+.detailButton.btnCancelTimer,
+.detailButton.btnSyncDownload {
+  display: none !important;
+}
+.detailButton:not(.hide) {
+  width: 2.9em !important;
+  height: 2.9em !important;
   margin: 0 !important;
   padding: 0 !important;
-  border-radius: 50% !important;
-  background: var(--vesper-card) !important;
-  border: 1px solid var(--vesper-line) !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  border: 0 !important;
   color: var(--vesper-text) !important;
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
+  transition: background-color .2s var(--vesper-ease), transform .2s var(--vesper-ease) !important;
 }
-.detailButton:hover { background: var(--vesper-card-hover) !important; border-color: var(--vesper-line-strong) !important; }
-.detailButton.btnPlay,
-.detailButton.btnResume {
+.detailButton:not(.hide):hover,
+.detailButton:not(.hide):focus-visible { background: var(--vesper-card-hover) !important; }
+.detailButton.btnPlay:not(.hide),
+.detailButton.btnResume:not(.hide) {
+  width: auto !important;
+  padding: 0 1.5em 0 1.15em !important;
   background: var(--vesper-text) !important;
   color: var(--vesper-void) !important;
-  border-color: var(--vesper-text) !important;
 }
-.detailButton.btnPlay:hover,
-.detailButton.btnResume:hover { transform: scale(1.06); background: var(--vesper-text) !important; }
+.detailButton.btnPlay:not(.hide):hover,
+.detailButton.btnResume:not(.hide):hover { transform: scale(1.04); background: var(--vesper-text) !important; }
 .detailButton .detailButton-icon,
 .detailButton .material-icons { font-size: 1.35em !important; }
-.detailButton-content { display: flex; align-items: center; justify-content: center; }
+.detailButton-content { display: flex; align-items: center; justify-content: center; gap: .45em; }
 .detailButton-text { display: none !important; }
+.detailButton.btnPlay .detailButton-text,
+.detailButton.btnResume .detailButton-text {
+  display: inline !important;
+  font-family: var(--vesper-mono) !important;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: .8rem !important;
+  font-weight: 700 !important;
+}
+.detailLogo {
+  width: min(48vw, 820px) !important;
+  height: clamp(130px, 24vh, 280px) !important;
+  background-size: contain !important;
+  background-position: center !important;
+}
 .btnUserRating.ratingbutton-withrating .material-icons,
 .ratingbutton-withrating { color: var(--vesper-accent) !important; }
 .detailImageContainer .card .cardScalable,
@@ -1086,3 +1249,82 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
 .userPreferencesPage .verticalSection .listItem-border:focus-visible .listItem { background: var(--vesper-card-hover) !important; }
 .userPreferencesPage .listItemIcon { color: var(--vesper-text-2) !important; }
 .userPreferencesPage .listItem-border:hover .listItemIcon { color: var(--vesper-accent) !important; }
+
+select,
+.emby-select,
+.emby-select-withcolor,
+.detailTrackSelect {
+  color-scheme: dark;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--vesper-elevated) !important;
+  border: 1px solid var(--vesper-line) !important;
+  border-radius: 999px !important;
+  color: var(--vesper-text) !important;
+  padding: .55em 2.6em .55em 1.1em !important;
+  cursor: pointer;
+}
+select:hover,
+.emby-select:hover,
+.detailTrackSelect:hover { border-color: var(--vesper-line-strong) !important; }
+select option,
+select optgroup {
+  background: var(--vesper-elevated);
+  color: var(--vesper-text);
+}
+.selectArrowContainer { color: var(--vesper-text-2) !important; right: .9em !important; }
+.trackSelections .selectContainer { max-width: 34em; }
+
+#loginPage > div:has(> .manualLoginForm:not(.hide)) {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+  margin: 0 auto !important;
+  padding: 2em 1em !important;
+}
+#loginPage > div:has(> .manualLoginForm:not(.hide)) .btnManual,
+#loginPage > div:has(> .manualLoginForm:not(.hide)) .visualLoginForm { display: none !important; }
+#loginPage > div:has(> .manualLoginForm:not(.hide)) .readOnlyContent { width: 100%; max-width: 440px; }
+#loginPage .manualLoginForm:not(.hide) {
+  width: 100%;
+  max-width: 440px;
+  box-sizing: border-box;
+}
+#loginPage .manualLoginForm h1 {
+  font-size: 1.7rem !important;
+  text-align: left;
+  margin: 0 0 .9em !important;
+}
+#loginPage .manualLoginForm .inputContainer { margin-bottom: 1.1em; }
+#loginPage .manualLoginForm .emby-input { padding: .75em 1em !important; }
+#loginPage .manualLoginForm .button-submit,
+#loginPage .manualLoginForm .btnCancel,
+#loginPage .manualLoginForm .raised {
+  font-family: var(--vesper-mono) !important;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: .8rem !important;
+  padding: 1em !important;
+}
+
+#loginPage .manualLoginForm h1 {
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+#loginPage .manualLoginForm h1::before {
+  content: var(--vesper-login-admin);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+#loginPage .manualLoginForm h1::after {
+  content: '';
+  display: inline-block;
+  width: .32rem;
+  height: .32rem;
+  margin-left: .2rem;
+  border-radius: 50%;
+  background: var(--vesper-accent);
+}

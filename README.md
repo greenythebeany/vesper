@@ -24,7 +24,7 @@ Save, sign out and reload with **Ctrl+F5**.
 Pin a release instead of `main` if you don't want updates to arrive on their own:
 
 ```css
-@import url('https://cdn.jsdelivr.net/gh/greenythebeany/vesper@v1.0.0/vesper.css');
+@import url('https://cdn.jsdelivr.net/gh/greenythebeany/vesper@v1.1.0/vesper.css');
 ```
 
 ## Profiles without passwords
@@ -43,11 +43,14 @@ Put any of these **after** the `@import` line.
 
 ### Text
 
+Vesper's own texts follow the language Jellyfin is set to. English, Slovak, Czech, German, Spanish, French, Italian, Polish, Portuguese, Dutch, Hungarian, Ukrainian, Russian, Swedish, Danish, Norwegian, Finnish, Romanian, Turkish, Japanese, Korean and Chinese are built in. To use your own wording:
+
 ```css
 :root {
   --vesper-name: "Vesper";
   --vesper-login-title: "Who's watching";
   --vesper-login-add: "Other account";
+  --vesper-login-admin: "Sign in as administrator";
 }
 ```
 
