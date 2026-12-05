@@ -1639,11 +1639,14 @@ body:has(.page:not(.hide) #homeTab.is-active.abyss-spotlight-active) .skinHeader
 }
 body:has(.page:not(.hide) #homeTab.is-active.abyss-spotlight-active) .skinHeader::after { display: none; }
 body:has(.page:not(.hide) #homeTab.is-active.abyss-spotlight-active) .skinHeader::before { bottom: 0; }
-html.abyss-spotlight-visible .skinHeader:not(.semiTransparent) {
+html.abyss-spotlight-visible .skinHeader:not(.semiTransparent),
+html.vspot-on .skinHeader:not(.semiTransparent) {
   background: linear-gradient(to bottom, rgba(0, 0, 0, .92), rgba(0, 0, 0, .55) 70%, transparent) !important;
 }
 html.abyss-spotlight-visible .skinHeader::after { display: none; }
+html.vspot-on .skinHeader::after { display: none; }
 html.abyss-spotlight-visible .skinHeader::before { bottom: 0; }
+html.vspot-on .skinHeader::before { bottom: 0; }
 .layout-tv .skinHeader > .headerTabs {
   position: absolute !important;
   top: 0;
@@ -1863,6 +1866,81 @@ html.abyss-spotlight-visible .skinHeader::before { bottom: 0; }
 .layout-tv .backgroundContainer { background: #000 url('assets/tv-bg.png') 0 0 / 100% 100% no-repeat !important; }
 .layout-tv .backgroundContainer.withBackdrop { background: linear-gradient(to bottom, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .76) 42%, #000 78%) !important; }
 .layout-tv .backgroundContainer::before { display: none !important; }
+html.transparentDocument .backgroundContainer,
+.backgroundContainer.backgroundContainer-transparent,
+html.layout-tv.transparentDocument .backgroundContainer { background: transparent !important; }
+html.transparentDocument .backgroundContainer::before,
+html.transparentDocument .backgroundContainer::after { display: none !important; }
 .layout-tv .skinHeader:not(.semiTransparent),
 .layout-tv .skinHeader::after { background: #000 url('assets/dot.png') 0 0 / 7px 7px !important; }
 .layout-tv .emby-scroller-container > .emby-scroller { -webkit-mask: none !important; mask: none !important; }
+html.vspot-on #indexPage,
+html.vspot-on #homeTab { padding-top: 0 !important; }
+html.vspot-on .featurediframe,
+html.vspot-on #abyss-spotlight-backdrop { display: none !important; }
+.vspot { position: relative; height: 66vh; overflow: hidden; margin: 0 0 1.2em; background: #000; }
+.vspot-bg {
+  position: absolute; top: 0; bottom: 0; left: -5%; right: -5%;
+  background: #000 center 20% / cover no-repeat;
+  opacity: 0;
+  -webkit-transform: translate3d(4%, 0, 0); transform: translate3d(4%, 0, 0);
+  transition: opacity .9s ease, -webkit-transform .9s cubic-bezier(.2, .8, .2, 1);
+  transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1);
+  will-change: opacity, transform;
+}
+.vspot-bg.on { opacity: 1; -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
+.vspot-bg.leave { opacity: 0; -webkit-transform: translate3d(-4%, 0, 0); transform: translate3d(-4%, 0, 0); }
+.vspot-bg.enter { transition: none; }
+.vspot-shade {
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background:
+    linear-gradient(to top, #000 0, rgba(0, 0, 0, .6) 22%, rgba(0, 0, 0, 0) 50%),
+    linear-gradient(to right, rgba(0, 0, 0, .88) 0, rgba(0, 0, 0, .45) 42%, rgba(0, 0, 0, 0) 68%);
+  -webkit-transform: translateZ(0); transform: translateZ(0);
+}
+.vspot-info {
+  position: absolute; left: 4.3vw; bottom: 8vh; width: 46vw;
+  transition: opacity .4s ease, -webkit-transform .6s cubic-bezier(.2, .8, .2, 1);
+  transition: opacity .4s ease, transform .6s cubic-bezier(.2, .8, .2, 1);
+  will-change: opacity, transform;
+}
+.vspot-info.out { opacity: 0; -webkit-transform: translate3d(-40px, 0, 0); transform: translate3d(-40px, 0, 0); }
+.vspot-info.enter { opacity: 0; -webkit-transform: translate3d(40px, 0, 0); transform: translate3d(40px, 0, 0); transition: none; }
+.vspot-logo { display: block; max-width: 30vw; max-height: 15vh; margin: 0 0 1.1em; }
+.vspot-title { font-family: var(--vesper-dot), sans-serif; font-size: 3em; font-weight: 400; line-height: 1.05; margin: 0 0 .4em; color: #fff; }
+.vspot-meta { font-family: var(--vesper-mono), monospace; font-size: .9em; letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 255, 255, .7); margin: 0 0 .8em; }
+.vspot-ov {
+  font-size: 1.05em; line-height: 1.45; color: rgba(255, 255, 255, .85); margin: 0 0 1.4em;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.vspot-btns { display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center; }
+.vspot .vspot-play,
+.vspot .vspot-more {
+  display: -webkit-inline-box; display: inline-flex; -webkit-box-align: center; align-items: center; -webkit-box-pack: center; justify-content: center;
+  height: 2.8em; margin: 0 .9em 0 0 !important; border: 0; font: inherit; cursor: pointer;
+  transition: -webkit-transform .15s ease; transition: transform .15s ease;
+}
+.vspot .vspot-play { padding: 0 1.6em 0 1.2em !important; border-radius: 999px; background: #fff !important; color: #000 !important; font-weight: 600; }
+.vspot .vspot-play .material-icons { margin-right: .3em; }
+.vspot .vspot-more { width: 2.8em; padding: 0 !important; border-radius: 50%; background: rgba(255, 255, 255, .14) !important; color: #fff !important; }
+.vspot .vspot-play:focus,
+.vspot .vspot-more:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--vesper-accent, #d71921) !important;
+  -webkit-transform: scale(1.06); transform: scale(1.06);
+}
+.vspot-dots { position: absolute; right: 4.3vw; bottom: 8vh; display: -webkit-box; display: flex; }
+.vspot-dots i { width: 7px; height: 7px; margin-left: 8px; border-radius: 50%; background: rgba(255, 255, 255, .3); transition: background .3s ease; }
+.vspot-dots i.on { background: #fff; }
+@media (min-aspect-ratio: 2/1) {
+  .vspot-bg { left: 0; right: 0; background-size: auto 100%; background-position: right top; }
+  .vspot-shade { background: linear-gradient(to top, #000 0, rgba(0, 0, 0, .6) 22%, rgba(0, 0, 0, 0) 50%), linear-gradient(to right, #000 0, #000 calc(100% - 177.8vh * .66 - 2px), rgba(0, 0, 0, .55) calc(100% - 177.8vh * .66 + 18vh), rgba(0, 0, 0, 0) 75%); }
+}
+@media (max-width: 50em) {
+  .vspot { height: 62vh; }
+  .vspot-info { left: 5vw; right: 5vw; width: auto; bottom: 6vh; }
+  .vspot-logo { max-width: 62vw; max-height: 12vh; }
+  .vspot-title { font-size: 2.1em; }
+  .vspot-ov { -webkit-line-clamp: 2; }
+  .vspot-dots { bottom: auto; top: 5.5em; right: 5vw; }
+}
