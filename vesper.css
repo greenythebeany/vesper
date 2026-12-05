@@ -3,7 +3,6 @@
 @property --vesper-hole { syntax: '<length>'; inherits: false; initial-value: 0px; }
 
 :root {
-  color-scheme: dark;
   --vesper-name: "Vesper";
   --vesper-accent: #d71921;
   --vesper-accent-hover: #ff2e36;
@@ -909,7 +908,6 @@ a.button-link { color: var(--vesper-text) !important; text-decoration: underline
 }
 .emby-scrollbuttons-button:hover { background: var(--vesper-card-hover) !important; }
 
-.featurediframe { border-radius: 0 0 var(--vesper-r-lg) var(--vesper-r-lg); }
 
 .dashboardDocument .content-primary .sectionTitle::after,
 .MuiTypography-h1::after { display: none; }
