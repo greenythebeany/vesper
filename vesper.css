@@ -320,9 +320,13 @@ h1, h2, h3,
   background-color: transparent !important;
   box-shadow: inset 0 0 0 1px var(--vesper-line-strong);
 }
+.skinHeader .headerTop { padding-top: .55em !important; padding-bottom: .55em !important; }
+.skinHeader .headerRight { font-size: 1.12em; gap: .25em; align-items: center; }
+.skinHeader .headerRight .headerButton:not(.headerUserButton) { width: 2.6em; height: 2.6em; }
 button.headerUserButton {
-  width: 2.5em !important;
-  height: 2.5em !important;
+  width: 2.9em !important;
+  height: 2.9em !important;
+  margin-left: .35em !important;
   padding: 3px !important;
   box-shadow: inset 0 0 0 1px var(--vesper-line);
 }
@@ -459,6 +463,38 @@ button.headerUserButton > .headerUserButtonRound {
   border-radius: 50% !important;
 }
 .cardOverlayButton-hover { color: var(--vesper-text) !important; }
+.cardOverlayFab-primary,
+.cardOverlayButton-br .cardOverlayButton {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  color: var(--vesper-void) !important;
+}
+.cardOverlayButton-br .cardOverlayButton {
+  width: 2.6em !important;
+  height: 2.6em !important;
+  margin-left: .35em !important;
+}
+.cardOverlayFab-primary .cardOverlayButtonIcon,
+.cardOverlayButton-br .cardOverlayButtonIcon {
+  width: 1em !important;
+  height: 1em !important;
+  display: block !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  color: var(--vesper-void) !important;
+}
+.cardOverlayFab-primary {
+  width: 3em !important;
+  height: 3em !important;
+  margin: -1.5em 0 0 -1.5em !important;
+}
+.cardOverlayFab-primary .cardOverlayButtonIcon { font-size: 1.7em !important; }
+.cardOverlayButton-br .cardOverlayButtonIcon { font-size: 1.45em !important; }
+.cardOverlayButton-br .cardOverlayButtonIcon.favorite[style*="color"],
+.cardOverlayButton-br [data-isfavorite="true"] .cardOverlayButtonIcon,
+.cardOverlayButton-br [data-played="true"] .cardOverlayButtonIcon { color: var(--vesper-accent) !important; }
 
 .card:focus .cardBox.visualCardBox,
 .card:focus .cardBox:not(.visualCardBox) .cardScalable,
@@ -1178,11 +1214,11 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
 }
 
 .itemsContainer:has(> .homeLibraryButton) {
-  display: inline-flex !important;
+  display: flex !important;
   flex-wrap: wrap;
-  gap: 4px;
-  width: fit-content;
-  max-width: calc(100% - 6.6%);
+  justify-content: center;
+  gap: 6px;
+  width: auto !important;
   box-sizing: border-box;
   margin: 0 3.3% !important;
   padding: 6px !important;
@@ -1195,9 +1231,11 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
   display: inline-flex !important;
   align-items: center;
   gap: .75em;
-  min-width: 0 !important;
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: max-content !important;
   width: auto !important;
-  padding: .85em 1.4em !important;
+  padding: .95em 1.4em !important;
   margin: 0 !important;
   background: transparent !important;
   border: 0 !important;
@@ -1271,7 +1309,14 @@ select optgroup {
   background: var(--vesper-elevated);
   color: var(--vesper-text);
 }
-.selectArrowContainer { color: var(--vesper-text-2) !important; right: .9em !important; }
+.emby-select,
+.emby-select-withcolor {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23a3a3a3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 1.05em center !important;
+  background-size: 1.05em !important;
+}
+.selectArrowContainer { display: none !important; }
 .trackSelections .selectContainer { max-width: 34em; }
 
 #loginPage > div:has(> .manualLoginForm:not(.hide)) {
@@ -1332,4 +1377,75 @@ select optgroup {
 .mdl-spinner,
 .mdlSpinnerActive {
   display: none !important;
+}
+
+.userPreferencesPage .settingsContainer > form:not(:has(> .verticalSection)) {
+  max-width: 640px;
+  box-sizing: border-box;
+  margin: 0 auto 1.4em !important;
+  padding: 1.2em 1.3em 1em !important;
+  background: var(--vesper-void) !important;
+  border: 1px solid var(--vesper-line) !important;
+  border-radius: var(--vesper-r-lg) !important;
+}
+.userPreferencesPage .sectionTitle {
+  display: flex !important;
+  align-items: baseline;
+}
+.userPreferencesPage .verticalSection .verticalSection {
+  max-width: none;
+  margin: 0 0 1em !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.userPreferencesPage .checkboxContainer { margin-bottom: .4em; }
+.userPreferencesPage .checkboxLabel { color: var(--vesper-text) !important; }
+.inputLabel,
+.textareaLabel,
+.checkboxListLabel,
+.selectLabel {
+  font-family: var(--vesper-mono) !important;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: .7rem !important;
+}
+.viewOrderList.paperList {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible;
+}
+.userPreferencesPage .verticalSection .viewOrderList .listItem {
+  margin-bottom: 6px;
+  padding: .5em .6em .5em 1em !important;
+  background: var(--vesper-card) !important;
+  border: 1px solid var(--vesper-line) !important;
+  border-radius: 999px !important;
+}
+.userPreferencesPage .verticalSection .viewOrderList .listItem:hover { background: var(--vesper-card-hover) !important; }
+.viewOrderList .listItemIcon {
+  background: transparent !important;
+  color: var(--vesper-text-2) !important;
+  padding: 0 !important;
+  width: auto !important;
+  font-size: 1.4em !important;
+}
+.viewOrderList .listItemBody {
+  font-family: var(--vesper-mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: .8rem;
+}
+.viewOrderList .btnViewItemMove {
+  width: 2.3em;
+  height: 2.3em;
+  border-radius: 50% !important;
+  color: var(--vesper-text-2) !important;
+}
+.viewOrderList .btnViewItemMove:hover { color: var(--vesper-text) !important; background: var(--vesper-highlight) !important; }
+.emby-scroller-container > .emby-scroller {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 3.3%, #000 calc(100% - 9%), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 3.3%, #000 calc(100% - 9%), transparent 100%);
 }
