@@ -1937,8 +1937,8 @@ html.vspot-on #abyss-spotlight-backdrop { display: none !important; }
 .vspot-shade {
   position: absolute; top: 0; right: 0; bottom: 0; left: 0;
   background:
-    linear-gradient(to top, #000 0, rgba(0, 0, 0, .6) 22%, rgba(0, 0, 0, 0) 50%),
-    linear-gradient(to right, rgba(0, 0, 0, .88) 0, rgba(0, 0, 0, .45) 42%, rgba(0, 0, 0, 0) 68%);
+    linear-gradient(to top, #000 0, rgba(0, 0, 0, .35) 16%, rgba(0, 0, 0, 0) 34%),
+    linear-gradient(to right, rgba(0, 0, 0, .72) 0, rgba(0, 0, 0, .3) 36%, rgba(0, 0, 0, 0) 55%);
   -webkit-transform: translateZ(0); transform: translateZ(0);
 }
 .vspot-info {
@@ -1987,3 +1987,4 @@ html.vspot-on #abyss-spotlight-backdrop { display: none !important; }
   .vspot-ov { -webkit-line-clamp: 2; }
   .vspot-dots { bottom: auto; top: 5.5em; right: 5vw; }
 }
+html.vspot-on .skinHeader:not(.semiTransparent) { background: linear-gradient(to bottom, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)) !important; }
