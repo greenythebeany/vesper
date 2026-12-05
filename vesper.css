@@ -291,17 +291,19 @@ h1, h2, h3,
 .skinHeader.semiTransparent { background: transparent !important; }
 .pageTitle { font-size: 1.15rem !important; }
 .pageTitle:not(.pageTitleWithDefaultLogo):empty::after { display: none; }
-.pageTitleWithDefaultLogo {
-  background: url('assets/mark.svg') left center / 1.1em 1.1em no-repeat !important;
-  padding-left: 1.45em !important;
+.pageTitleWithDefaultLogo:not(:empty) { background: none !important; }
+.pageTitleWithDefaultLogo:empty {
+  background: url('assets/icon.svg') left center / 1.3em 1.3em no-repeat !important;
+  padding-left: 1.75em !important;
+  min-height: 1.3em;
+  align-items: center !important;
   width: auto !important;
   height: auto !important;
   display: inline-flex !important;
-  align-items: baseline;
   font-size: 1.5rem !important;
   line-height: 1;
 }
-.pageTitleWithDefaultLogo::before {
+.pageTitleWithDefaultLogo:empty::before {
   content: var(--vesper-name);
   font-family: var(--vesper-dot);
   font-weight: 700;
@@ -428,8 +430,10 @@ button.headerUserButton > .headerUserButtonRound {
   background: var(--vesper-card);
   border: 1px solid var(--vesper-line);
   border-radius: var(--vesper-r-md) !important;
-  padding: 8px;
+  padding: 0 !important;
   margin: 6px !important;
+  overflow: hidden;
+  isolation: isolate;
   box-shadow: none !important;
   transition: background-color .2s var(--vesper-ease), border-color .2s var(--vesper-ease);
 }
@@ -438,7 +442,7 @@ button.headerUserButton > .headerUserButtonRound {
   border-color: var(--vesper-line-strong);
 }
 .card .cardScalable {
-  border-radius: calc(var(--vesper-r-md) - 8px) !important;
+  border-radius: 0 !important;
   overflow: hidden;
   isolation: isolate;
   background: transparent !important;
