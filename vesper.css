@@ -28,112 +28,112 @@
   --vesper-sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-:where(html) {
+html {
   --vesper-login-title: "Who's watching";
   --vesper-login-add: "Other account";
   --vesper-login-admin: "Sign in as administrator";
 }
-:where(html:lang(sk)) {
+[lang|="sk"] {
   --vesper-login-title: "Kto sa pozerá";
   --vesper-login-add: "Iný účet";
   --vesper-login-admin: "Ako administrátor sa prosím prihláste";
 }
-:where(html:lang(cs)) {
+[lang|="cs"] {
   --vesper-login-title: "Kdo se dívá";
   --vesper-login-add: "Jiný účet";
   --vesper-login-admin: "Přihlaste se prosím jako administrátor";
 }
-:where(html:lang(de)) {
+[lang|="de"] {
   --vesper-login-title: "Wer schaut gerade";
   --vesper-login-add: "Anderes Konto";
   --vesper-login-admin: "Bitte als Administrator anmelden";
 }
-:where(html:lang(es)) {
+[lang|="es"] {
   --vesper-login-title: "Quién está viendo";
   --vesper-login-add: "Otra cuenta";
   --vesper-login-admin: "Inicia sesión como administrador";
 }
-:where(html:lang(fr)) {
+[lang|="fr"] {
   --vesper-login-title: "Qui regarde";
   --vesper-login-add: "Autre compte";
   --vesper-login-admin: "Connectez-vous en tant qu'administrateur";
 }
-:where(html:lang(it)) {
+[lang|="it"] {
   --vesper-login-title: "Chi sta guardando";
   --vesper-login-add: "Altro account";
   --vesper-login-admin: "Accedi come amministratore";
 }
-:where(html:lang(pl)) {
+[lang|="pl"] {
   --vesper-login-title: "Kto ogląda";
   --vesper-login-add: "Inne konto";
   --vesper-login-admin: "Zaloguj się jako administrator";
 }
-:where(html:lang(pt)) {
+[lang|="pt"] {
   --vesper-login-title: "Quem está assistindo";
   --vesper-login-add: "Outra conta";
   --vesper-login-admin: "Entre como administrador";
 }
-:where(html:lang(nl)) {
+[lang|="nl"] {
   --vesper-login-title: "Wie kijkt er";
   --vesper-login-add: "Ander account";
   --vesper-login-admin: "Log in als beheerder";
 }
-:where(html:lang(hu)) {
+[lang|="hu"] {
   --vesper-login-title: "Ki néz most";
   --vesper-login-add: "Másik fiók";
   --vesper-login-admin: "Jelentkezz be rendszergazdaként";
 }
-:where(html:lang(uk)) {
+[lang|="uk"] {
   --vesper-login-title: "Хто дивиться";
   --vesper-login-add: "Інший обліковий запис";
   --vesper-login-admin: "Увійдіть як адміністратор";
 }
-:where(html:lang(ru)) {
+[lang|="ru"] {
   --vesper-login-title: "Кто смотрит";
   --vesper-login-add: "Другой аккаунт";
   --vesper-login-admin: "Войдите как администратор";
 }
-:where(html:lang(sv)) {
+[lang|="sv"] {
   --vesper-login-title: "Vem tittar";
   --vesper-login-add: "Annat konto";
   --vesper-login-admin: "Logga in som administratör";
 }
-:where(html:lang(da)) {
+[lang|="da"] {
   --vesper-login-title: "Hvem ser med";
   --vesper-login-add: "Anden konto";
   --vesper-login-admin: "Log ind som administrator";
 }
-:where(html:lang(nb)) {
+[lang|="nb"] {
   --vesper-login-title: "Hvem ser på";
   --vesper-login-add: "Annen konto";
   --vesper-login-admin: "Logg inn som administrator";
 }
-:where(html:lang(fi)) {
+[lang|="fi"] {
   --vesper-login-title: "Kuka katsoo";
   --vesper-login-add: "Muu tili";
   --vesper-login-admin: "Kirjaudu sisään ylläpitäjänä";
 }
-:where(html:lang(ro)) {
+[lang|="ro"] {
   --vesper-login-title: "Cine se uită";
   --vesper-login-add: "Alt cont";
   --vesper-login-admin: "Conectează-te ca administrator";
 }
-:where(html:lang(tr)) {
+[lang|="tr"] {
   --vesper-login-title: "Kim izliyor";
   --vesper-login-add: "Başka hesap";
   --vesper-login-admin: "Yönetici olarak giriş yapın";
 }
-:where(html:lang(ja)) {
+[lang|="ja"] {
   --vesper-login-title: "誰が見ていますか";
   --vesper-login-add: "別のアカウント";
   --vesper-login-admin: "管理者としてサインイン";
 }
-:where(html:lang(ko)) {
+[lang|="ko"] {
   --vesper-login-title: "누가 보고 있나요";
   --vesper-login-add: "다른 계정";
   --vesper-login-admin: "관리자로 로그인하세요";
 }
-:where(html:lang(zh)) {
+[lang|="zh"] {
   --vesper-login-title: "谁在观看";
   --vesper-login-add: "其他账户";
   --vesper-login-admin: "请以管理员身份登录";
@@ -188,7 +188,10 @@ textarea,
 .backgroundContainer::before {
   content: '';
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   background:
     radial-gradient(38vmax 38vmax at 100% 0%, rgba(215, 25, 33, .95), rgba(215, 25, 33, .35) 45%, transparent 72%),
@@ -328,7 +331,10 @@ h1, h2, h3,
   box-shadow: inset 0 0 0 1px transparent;
   transition: box-shadow .2s var(--vesper-ease), color .2s var(--vesper-ease);
 }
-.headerButton:hover,
+.headerButton:hover {
+  background-color: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--vesper-line-strong);
+}
 .headerButton:focus-visible {
   background-color: transparent !important;
   box-shadow: inset 0 0 0 1px var(--vesper-line-strong);
@@ -343,7 +349,7 @@ button.headerUserButton {
   padding: 3px !important;
   box-shadow: inset 0 0 0 1px var(--vesper-line);
 }
-button.headerUserButton:hover,
+button.headerUserButton:hover { box-shadow: inset 0 0 0 1.5px var(--vesper-text); }
 button.headerUserButton:focus-visible { box-shadow: inset 0 0 0 1.5px var(--vesper-text); }
 button.headerUserButton > .headerUserButtonRound {
   width: 100% !important;
@@ -437,7 +443,7 @@ button.headerUserButton > .headerUserButtonRound {
   flex-shrink: 0;
 }
 
-.card:not(#divUsers .card) .cardBox:not(.detailImageContainer .cardBox) {
+.card .cardBox {
   background: var(--vesper-card);
   border: 1px solid var(--vesper-line);
   border-radius: var(--vesper-r-md) !important;
@@ -448,9 +454,18 @@ button.headerUserButton > .headerUserButtonRound {
   box-shadow: none !important;
   transition: background-color .2s var(--vesper-ease), border-color .2s var(--vesper-ease);
 }
-.card.card-hoverable:hover .cardBox:not(.detailImageContainer .cardBox) {
+.card.card-hoverable:hover .cardBox {
   background: var(--vesper-card-hover);
   border-color: var(--vesper-line-strong);
+}
+.detailImageContainer .card .cardBox,
+.detailImageContainer .card.card-hoverable:hover .cardBox {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible;
 }
 .card .cardScalable {
   border-radius: 0 !important;
@@ -517,8 +532,11 @@ button.headerUserButton > .headerUserButtonRound {
 .card.show-focus:not(.show-animation) .cardBox:not(.visualCardBox) .cardScalable {
   border-color: transparent !important;
 }
-.card:focus-visible .cardBox:not(.detailImageContainer .cardBox),
-.layout-tv .card:focus .cardBox:not(.detailImageContainer .cardBox) {
+.layout-tv .card:focus .cardBox {
+  border-color: var(--vesper-text) !important;
+  background: var(--vesper-card-hover) !important;
+}
+.card:focus-visible .cardBox {
   border-color: var(--vesper-text) !important;
   background: var(--vesper-card-hover) !important;
 }
@@ -696,7 +714,7 @@ a.button-link { color: var(--vesper-text) !important; text-decoration: underline
   justify-content: center;
   transition: background-color .2s var(--vesper-ease), transform .2s var(--vesper-ease) !important;
 }
-.detailButton:not(.hide):hover,
+.detailButton:not(.hide):hover { background: var(--vesper-card-hover) !important; }
 .detailButton:not(.hide):focus-visible { background: var(--vesper-card-hover) !important; }
 .detailButton.btnPlay:not(.hide),
 .detailButton.btnResume:not(.hide) {
@@ -750,7 +768,7 @@ a.button-link { color: var(--vesper-text) !important; text-decoration: underline
   border: 0 !important;
   transition: background-color .2s var(--vesper-ease);
 }
-.listItem:hover,
+.listItem:hover { background: var(--vesper-card) !important; }
 .listItem:focus-visible { background: var(--vesper-card) !important; }
 .listItemBodyText.secondary,
 .secondary.listItemBodyText {
@@ -844,7 +862,7 @@ a.button-link { color: var(--vesper-text) !important; text-decoration: underline
   border-radius: var(--vesper-r-sm) !important;
   transition: background-color .2s var(--vesper-ease);
 }
-.actionSheetMenuItem:hover,
+.actionSheetMenuItem:hover { background: var(--vesper-card-hover) !important; }
 .actionSheetMenuItem:focus-visible { background: var(--vesper-card-hover) !important; }
 .toast {
   background: var(--vesper-card) !important;
@@ -983,10 +1001,14 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
 #loginPage { background: transparent !important; }
 #loginPage .backgroundContainer { display: none !important; }
 
+@supports selector(:has(*)) {
 #loginPage::before {
   content: '';
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 9998;
   pointer-events: none;
   background: var(--vesper-void) var(--vesper-grid) 0 0 / 7px 7px fixed;
@@ -1019,9 +1041,10 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
 @keyframes vesper-open { to { --vesper-hole: 150vmax; visibility: hidden; } }
 @keyframes vesper-zoom { 55% { opacity: 1; } to { transform: scale(22); opacity: 0; visibility: hidden; } }
 @keyframes vesper-failsafe { to { opacity: 0; visibility: hidden; } }
+}
 @keyframes vesper-rise { from { opacity: 0; translate: 0 28px; scale: .92; } }
 
-#loginPage > div:has(> .visualLoginForm:not(.hide)) {
+#loginPage > div {
   display: flex !important;
   flex-wrap: wrap;
   justify-content: center;
@@ -1035,8 +1058,8 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
   padding-top: 2em !important;
   padding-bottom: 2em !important;
 }
-#loginPage > div:has(> .visualLoginForm:not(.hide)) > .visualLoginForm,
-#loginPage > div:has(> .visualLoginForm:not(.hide)) > .readOnlyContent,
+#loginPage > div > .visualLoginForm:not(.hide),
+#loginPage > div > .readOnlyContent,
 #loginPage #divUsers {
   display: contents !important;
 }
@@ -1047,7 +1070,7 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
   text-align: center;
   margin-top: 1em;
 }
-#loginPage > div:has(> .visualLoginForm:not(.hide))::before {
+#loginPage > div > .visualLoginForm:not(.hide)::before {
   content: var(--vesper-login-title);
   order: -2;
   font-family: var(--vesper-dot);
@@ -1062,7 +1085,7 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
   background: radial-gradient(circle, var(--vesper-accent) 0 .1em, transparent .11em) right .02em bottom .32em / .2em .2em no-repeat;
   animation: vesper-rise .7s cubic-bezier(.2, .9, .3, 1) 1.75s both !important;
 }
-#loginPage > div:has(> .visualLoginForm:not(.hide))::after {
+#loginPage > div > .visualLoginForm:not(.hide)::after {
   content: '';
   order: -1;
   flex-basis: 100%;
@@ -1106,18 +1129,26 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
 #loginPage #divUsers .card .cardContent::after {
   content: '';
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   border-radius: var(--vesper-r-md);
   box-shadow: inset 0 0 0 1px var(--vesper-line);
   transition: box-shadow .2s var(--vesper-ease);
   pointer-events: none;
 }
-#loginPage #divUsers .card:hover,
+#loginPage #divUsers .card:hover {
+  transform: scale(1.08) !important;
+  z-index: 2;
+}
 #loginPage #divUsers .card:focus-visible {
   transform: scale(1.08) !important;
   z-index: 2;
 }
-#loginPage #divUsers .card:hover .cardContent::after,
+#loginPage #divUsers .card:hover .cardContent::after {
+  box-shadow: inset 0 0 0 2px var(--vesper-text);
+}
 #loginPage #divUsers .card:focus-visible .cardContent::after {
   box-shadow: inset 0 0 0 2px var(--vesper-text);
 }
@@ -1131,11 +1162,22 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
   margin-top: .9em;
   transition: color .2s !important;
 }
-#loginPage #divUsers .card:hover .cardText,
+#loginPage #divUsers .card:hover .cardText {
+  color: var(--vesper-text) !important;
+}
 #loginPage #divUsers .card:focus-visible .cardText {
   color: var(--vesper-text) !important;
 }
-#loginPage #divUsers .card:hover .cardText::after,
+#loginPage #divUsers .card:hover .cardText::after {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: .45em;
+  border-radius: 50%;
+  background: var(--vesper-accent);
+  vertical-align: middle;
+}
 #loginPage #divUsers .card:focus-visible .cardText::after {
   content: '';
   display: inline-block;
@@ -1193,13 +1235,18 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
   color: var(--vesper-text-3);
   transition: color .2s;
 }
-#loginPage .btnManual:hover,
+#loginPage .btnManual:hover {
+  transform: scale(1.08) !important;
+  border-color: var(--vesper-text) !important;
+}
 #loginPage .btnManual:focus-visible {
   transform: scale(1.08) !important;
   border-color: var(--vesper-text) !important;
 }
 #loginPage .btnManual:hover::before,
-#loginPage .btnManual:hover::after,
+#loginPage .btnManual:hover::after {
+  color: var(--vesper-text);
+}
 #loginPage .btnManual:focus-visible::before,
 #loginPage .btnManual:focus-visible::after {
   color: var(--vesper-text);
@@ -1241,6 +1288,16 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
   border: 1px solid var(--vesper-line) !important;
   border-radius: 32px !important;
 }
+.itemsContainer > .homeLibraryButton:not(#x) {
+  background: var(--vesper-card) !important;
+  border: 1px solid var(--vesper-line) !important;
+  margin: 3px !important;
+}
+.itemsContainer:has(> .homeLibraryButton) > .homeLibraryButton:not(#x) {
+  background: transparent !important;
+  border: 0 !important;
+  margin: 0 !important;
+}
 .homeLibraryButton,
 .raised.homeLibraryButton {
   display: inline-flex !important;
@@ -1259,14 +1316,14 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
   box-shadow: none !important;
   transition: background-color .2s var(--vesper-ease) !important;
 }
-.homeLibraryButton:hover,
+.homeLibraryButton:hover { background: var(--vesper-card-hover) !important; }
 .homeLibraryButton:focus-visible { background: var(--vesper-card-hover) !important; }
 .homeLibraryIcon {
   font-size: 1.2em !important;
   color: var(--vesper-text-2) !important;
   transition: color .2s var(--vesper-ease);
 }
-.homeLibraryButton:hover .homeLibraryIcon,
+.homeLibraryButton:hover .homeLibraryIcon { color: var(--vesper-accent) !important; }
 .homeLibraryButton:focus-visible .homeLibraryIcon { color: var(--vesper-accent) !important; }
 .homeLibraryText {
   font-family: var(--vesper-mono) !important;
@@ -1297,7 +1354,7 @@ body:has(#loginPage:not(.hide)) .skinHeader { display: none !important; }
   padding: .85em 1em !important;
   transition: background-color .2s var(--vesper-ease);
 }
-.userPreferencesPage .verticalSection .listItem-border:hover .listItem,
+.userPreferencesPage .verticalSection .listItem-border:hover .listItem { background: var(--vesper-card-hover) !important; }
 .userPreferencesPage .verticalSection .listItem-border:focus-visible .listItem { background: var(--vesper-card-hover) !important; }
 .userPreferencesPage .listItemIcon { color: var(--vesper-text-2) !important; }
 .userPreferencesPage .listItem-border:hover .listItemIcon { color: var(--vesper-accent) !important; }
@@ -1479,3 +1536,74 @@ body:has(#homeTab.is-active.abyss-spotlight-active) .skinHeader:not(.semiTranspa
   background: linear-gradient(to bottom, rgba(0, 0, 0, .92), rgba(0, 0, 0, .55) 70%, transparent) !important;
 }
 body:has(#homeTab.is-active.abyss-spotlight-active) .skinHeader::after { display: none; }
+.skinHeader.noHeaderRight { visibility: hidden !important; }
+#loginPage .manualLoginForm:not(.hide) {
+  width: 440px;
+  max-width: 100%;
+  margin-left: calc(50% - 220px) !important;
+  margin-right: calc(50% - 220px) !important;
+}
+#loginPage .btnSelectServer:not(.hide) {
+  order: 101;
+  display: block !important;
+  width: 16em !important;
+  margin: 1.2em calc(50% - 8em) 0 !important;
+  padding: .7em 1em !important;
+  background: transparent !important;
+  border: 1px solid var(--vesper-line-strong) !important;
+  border-radius: 999px !important;
+  color: var(--vesper-text-2) !important;
+  font-family: var(--vesper-mono) !important;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: .75rem !important;
+}
+.layout-tv .listItem:focus,
+.layout-tv .listItem-border:focus .listItem,
+.layout-tv .listItem-border:focus,
+.layout-tv .navMenuOption:focus,
+.layout-tv .emby-button:focus,
+.layout-tv .button-flat:focus,
+.layout-tv .emby-tab-button:focus,
+.layout-tv .homeLibraryButton:focus,
+.layout-tv .paper-icon-button-light:focus,
+.layout-tv .btnSelectServer:focus,
+.layout-tv select:focus,
+.layout-tv .emby-select:focus {
+  background: var(--vesper-text) !important;
+  color: var(--vesper-void) !important;
+  border-color: var(--vesper-text) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.layout-tv .listItem-border:focus .listItemIcon,
+.layout-tv .listItem:focus .listItemIcon,
+.layout-tv .homeLibraryButton:focus .homeLibraryIcon,
+.layout-tv .listItem-border:focus .listItemBodyText,
+.layout-tv .listItem:focus .listItemBodyText { color: var(--vesper-void) !important; }
+.layout-tv .emby-select:focus {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+.layout-tv .skinHeader,
+.layout-tv .skinHeader .headerTop { overflow: visible !important; }
+.layout-tv button.headerUserButton {
+  width: 2.5em !important;
+  height: 2.5em !important;
+}
+.layout-tv #loginPage #divUsers .card:focus .cardBox,
+.layout-tv #loginPage .btnManual:focus {
+  box-shadow: 0 0 0 3px var(--vesper-text) !important;
+}
+.layout-tv #loginPage #divUsers .card:focus {
+  transform: scale(1.08) !important;
+  z-index: 2;
+}
+.layout-tv #loginPage #divUsers .card:focus .cardContent::after { box-shadow: inset 0 0 0 3px var(--vesper-text); }
+.layout-tv #loginPage #divUsers .card:focus .cardText { color: var(--vesper-text) !important; }
+.layout-tv .detailImageContainer .card:focus .cardBox { box-shadow: none !important; }
+#loginPage .btnManual { height: clamp(120px, 11vw, 180px) !important; }
+@supports not (aspect-ratio: 1) {
+  #loginPage #divUsers .card,
+  #loginPage .btnManual { margin: 0 1.1em 2.2em !important; }
+  .itemsContainer > .homeLibraryButton { margin: 3px !important; }
+}

@@ -24,7 +24,7 @@ Save, sign out and reload with **Ctrl+F5**.
 Pin a release instead of `main` if you don't want updates to arrive on their own:
 
 ```css
-@import url('https://cdn.jsdelivr.net/gh/greenythebeany/vesper@v1.1.7/vesper.css');
+@import url('https://cdn.jsdelivr.net/gh/greenythebeany/vesper@v1.1.8/vesper.css');
 ```
 
 ## Profiles without passwords
