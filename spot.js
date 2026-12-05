@@ -165,6 +165,51 @@
     root.classList.remove('vspot-on');
     if (timer) { clearInterval(timer); timer = null; }
   }
+  function chime() {
+    try {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return;
+      var a = new C();
+      if (a.state === 'suspended') { a.close && a.close(); return; }
+      var t = a.currentTime + .05, m = a.createGain();
+      m.gain.value = .55;
+      m.connect(a.destination);
+      var d = a.createDelay(), fb = a.createGain(), lp = a.createBiquadFilter();
+      d.delayTime.value = .23;
+      fb.gain.value = .35;
+      lp.type = 'lowpass';
+      lp.frequency.value = 2200;
+      d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(m);
+      var tone = function (f, ty, st, at, du, v, gl) {
+        var o = a.createOscillator(), g = a.createGain();
+        o.type = ty;
+        o.frequency.setValueAtTime(f * (gl || 1), st);
+        if (gl) o.frequency.exponentialRampToValueAtTime(f, st + .25);
+        g.gain.setValueAtTime(.0001, st);
+        g.gain.exponentialRampToValueAtTime(v, st + at);
+        g.gain.exponentialRampToValueAtTime(.0001, st + du);
+        o.connect(g); g.connect(m); g.connect(d);
+        o.start(st); o.stop(st + du + .05);
+      };
+      tone(110, 'sine', t, .02, 1.6, .6, 1.8);
+      tone(55, 'sine', t, .03, 1.8, .5);
+      var n = [440, 554.37, 659.25, 830.61];
+      for (var k = 0; k < n.length; k++) tone(n[k], 'triangle', t + .12 + k * .07, .04, 1.9 - k * .1, .12);
+      tone(1760, 'sine', t + .4, .01, 1.2, .05);
+      setTimeout(function () { a.close && a.close(); }, 4500);
+    } catch (e) {}
+  }
+  if (!document.documentElement.hasAttribute('data-vesper-app')) {
+    var rang = false;
+    var ring = function (e) {
+      if (rang || !e || !/^vesper-(open|zoom-basic)$/.test(e.animationName)) return;
+      rang = true;
+      chime();
+    };
+    document.documentElement.addEventListener('animationstart', ring);
+    document.documentElement.addEventListener('webkitAnimationStart', ring);
+    setTimeout(function () { rang = true; }, 30000);
+  }
   setInterval(tick, 400);
   window.addEventListener('hashchange', function () { setTimeout(tick, 60); setTimeout(tick, 400); });
 })();

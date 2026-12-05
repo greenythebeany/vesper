@@ -1321,7 +1321,10 @@ html:has(.selectServerPage:not(.hide))::after {
 #loginPage .btnManual::before {
   content: '';
   width: 30%;
-  height: 30%;
+  height: 0;
+  padding-top: 30%;
+  -webkit-box-sizing: content-box;
+          box-sizing: content-box;
   background: linear-gradient(currentColor, currentColor) center / 20% 100% no-repeat, linear-gradient(currentColor, currentColor) center / 100% 20% no-repeat;
   -webkit-mask: radial-gradient(circle closest-side, #000 78%, transparent 84%) 0 0 / 20% 20%;
           mask: radial-gradient(circle closest-side, #000 78%, transparent 84%) 0 0 / 20% 20%;
@@ -1993,3 +1996,16 @@ html.vspot-on #abyss-spotlight-backdrop { display: none !important; }
   .pageTitleWithDefaultLogo:empty::after { display: none !important; }
 }
 html.vspot-on .skinHeader:not(.semiTransparent) { background: linear-gradient(to bottom, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)) !important; }
+html:not(.layout-tv) .vspot {
+  background: transparent;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 20vh), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 20vh), transparent);
+}
+html:not(.layout-tv) .vspot-shade { background: linear-gradient(to top, rgba(0, 0, 0, .45) 0, rgba(0, 0, 0, 0) 35%), linear-gradient(to right, rgba(0, 0, 0, .72) 0, rgba(0, 0, 0, .3) 36%, rgba(0, 0, 0, 0) 55%); }
+@media (min-aspect-ratio: 2/1) {
+  html:not(.layout-tv) .vspot-shade { background: linear-gradient(to top, rgba(0, 0, 0, .45) 0, rgba(0, 0, 0, 0) 35%), linear-gradient(to right, #000 0, #000 calc(100% - 177.8vh * .66 - 2px), rgba(0, 0, 0, .55) calc(100% - 177.8vh * .66 + 18vh), rgba(0, 0, 0, 0) 75%); }
+}
+
+#loginPage > div { max-width: 1440px; padding-left: 2em !important; padding-right: 2em !important; }
+#loginPage #divUsers .card,
+#loginPage .btnManual { flex-shrink: 0; }
