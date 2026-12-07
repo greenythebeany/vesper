@@ -2010,3 +2010,7 @@ html:not(.layout-tv) .vspot-shade { background: linear-gradient(to top, rgba(0, 
 #loginPage > div { max-width: 1440px; padding-left: 2em !important; padding-right: 2em !important; }
 #loginPage #divUsers .card,
 #loginPage .btnManual { flex-shrink: 0; }
+.layout-tv #loginPage > div { max-width: none; padding-left: 0 !important; padding-right: 0 !important; }
+.layout-tv #loginPage #divUsers .card,
+.layout-tv #loginPage .btnManual { width: 130px !important; margin: 0 .7em 2em !important; }
+.layout-tv #loginPage .btnManual { height: 130px !important; }
